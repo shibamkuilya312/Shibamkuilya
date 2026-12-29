@@ -43,32 +43,23 @@ label{display:block;text-align:left;margin:8px}
 #googleBtn{background:#fff;color:#000;padding:16px 28px;font-size:18px}
 #userPhoto{width:85px;border-radius:50%;display:none;margin:10px auto}
 </style></head><body>
-
-<div id="gate">
-<div id="gateWelcome"></div><div id="gateName"></div>
+<div id="gate"><div id="gateWelcome"></div><div id="gateName"></div>
 <p>আগে Google দিয়ে লগইন করো</p>
 <button id="googleBtn">Google দিয়ে লগইন</button>
-</div>
-
-<section class="hero">
-<div id="welcome"></div>
-<h1 id="name"></h1>
+<p id="loginMsg"></p></div>
+<section class="hero"><div id="welcome"></div><h1 id="name"></h1>
 <img id="userPhoto"><p id="userText"></p>
 <p>❤️ Created by Shibamkuilya ❤️</p><p id="greet"></p>
 <button onclick="document.body.classList.toggle('dark')">🌙 Dark Mode</button>
 <button id="shareBtn">📤 শেয়ার করো</button>
-<button id="logoutBtn">লগআউট</button>
-</section>
-
+<button id="logoutBtn">লগআউট</button></section>
 <section class="menu">
 <a class="m1" href="#msgSec"><div>✉️</div>মেসেজ</a>
 <a class="m2" href="#natureSec"><div>🌿</div>প্রকৃতি</a>
 <a class="m3" href="#aiSec"><div>🤖</div>AI Mode</a>
 <a class="m4" href="#gameSec"><div>🎮</div>খেলা</a>
 <a class="m5" href="#musicSec"><div>🎵</div>গান</a>
-<a class="m6" href="#toolSec"><div>🧮</div>টুলস</a>
-</section>
-
+<a class="m6" href="#toolSec"><div>🧮</div>টুলস</a></section>
 <section class="card"><h2>🕐 এখন সময়</h2><div id="clock"></div><p id="dateText"></p></section>
 <section class="card" id="msgSec"><h2>✉️ Shibamkuilya-কে মেসেজ করো</h2>
 <textarea id="msgText" placeholder="মেসেজ লেখো..."></textarea>
@@ -113,23 +104,19 @@ label{display:block;text-align:left;margin:8px}
 <a class="btn ig" href="https://www.instagram.com/shibam_kuilya" target="_blank">📸 Instagram</a>
 <a class="btn yt" href="https://youtube.com/@shibam_cooking_official" target="_blank">▶️ YouTube</a></section>
 <footer><p>Welcome to</p><h3>Shibamkuilya</h3><p>Made with ❤️</p></footer>
-
 <script>
+var userName="";
 const $=id=>document.getElementById(id);
+$("googleBtn").onclick=()=>{$("loginMsg").textContent="একটু অপেক্ষা করো...";};
 const colors=["#ffd600","#00e676","#00e5ff","#ff80ab","#b388ff","#76ff03","#ff9100","#40c4ff","#f500a5","#ffff00","#69f0ae","#ff5252"];
-function dropLetters(id,text,start){
-$(id).innerHTML=[...text].map((ch,i)=>
-`<span style="color:${colors[i%colors.length]};animation-delay:${start+i*0.16}s">${ch===" "?"&nbsp;":ch}</span>`).join("");}
-dropLetters("gateWelcome","Welcome to",0.2);
-dropLetters("gateName","Shibamkuilya",2.0);
-dropLetters("welcome","Welcome to",0.2);
-dropLetters("name","Shibamkuilya",2.0);
+function dropLetters(id,text,start){$(id).innerHTML=[...text].map((ch,i)=>`<span style="color:${colors[i%colors.length]};animation-delay:${start+i*0.16}s">${ch===" "?"&nbsp;":ch}</span>`).join("");}
+dropLetters("gateWelcome","Welcome to",0.2);dropLetters("gateName","Shibamkuilya",2.0);
+dropLetters("welcome","Welcome to",0.2);dropLetters("name","Shibamkuilya",2.0);
 const h=new Date().getHours();
 $("greet").textContent=h>=5&&h<12?"🌅 Good Morning!":h>=12&&h<17?"☀️ Good Afternoon!":h>=17&&h<21?"🌇 Good Evening!":"🌙 Good Night!";
 $("shareBtn").onclick=()=>{if(navigator.share)navigator.share({title:"Welcome to Shibamkuilya",url:location.href});else alert("লিঙ্কটা কপি করে পাঠাও: "+location.href);};
 function clock(){const d=new Date();$("clock").textContent=d.toLocaleTimeString();$("dateText").textContent=d.toLocaleDateString("bn-IN",{weekday:"long",day:"numeric",month:"long",year:"numeric"});}
 clock();setInterval(clock,1000);
-let userName="";
 $("sendBtn").onclick=()=>{if(!$("msgText").value.trim()){alert("আগে মেসেজ লেখো");return;}
 $("msgList").innerHTML+=`<div class="post"><b>${userName||"বন্ধু"}</b><p>${$("msgText").value}</p></div>`;
 $("msgText").value="";alert("মেসেজ পাঠানো হয়েছে ✉️");};
@@ -210,10 +197,9 @@ $("rateText").textContent="তুমি দিলে "+i+" স্টার ⭐ �
 let likes=+(localStorage.getItem("likes2")||0);$("likeCount").textContent=likes;
 $("likeBtn").onclick=()=>{likes++;localStorage.setItem("likes2",likes);$("likeCount").textContent=likes;};
 </script>
-
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 const app=initializeApp({
 apiKey:"AIzaSyDDl8ToKk8GaSYvcxuMN0Ckw3XJemJHq7I",
 authDomain:"shibamkuilya-2dff5.firebaseapp.com",
@@ -222,10 +208,10 @@ storageBucket:"shibamkuilya-2dff5.firebasestorage.app",
 messagingSenderId:"449144508355",
 appId:"1:449144508355:web:3e2f694087d7b9956af776"});
 const auth=getAuth(app);
-document.getElementById("googleBtn").onclick=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>alert(e.message));
-document.getElementById("logoutBtn").onclick=()=>signOut(auth);
-onAuthStateChanged(auth,user=>{
-document.getElementById("gate").style.display=user?"none":"flex";
-if(user){userName=user.displayName;
-document.getElementById("userText").textContent="স্বাগতম, "+user.displayName+" ❤️";
-const p=document.getElementById("userPhoto");p.src=user.photoURL;p.style.displ
+const msg=document.getElementById("loginMsg");
+getRedirectResult(auth).catch(e=>{msg.textContent=e.code+" "+e.message;});
+document.getElementById("googleBtn").onclick=async()=>{
+msg.textContent="Google খুলছে...";
+try{await signInWithPopup(auth,new GoogleAuthProvider());}
+catch(e){msg.textContent=e.code;
+if(e.code==="auth/popup-blocked"||e.code==="auth/cancel
