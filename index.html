@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Welcome to Shibamkuilya</title>
+<style>
+*{margin:0;box-sizing:border-box;font-family:sans-serif}body{background:#eef6ff;color:#222}
+.hero{min-height:100vh;background:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.55)),url(https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1400) center/cover;color:#fff;text-align:center;padding:90px 12px}
+#welcome{font-size:clamp(30px,9vw,54px);font-weight:900;white-space:nowrap}
+#name{font-size:clamp(36px,11vw,72px);font-weight:900;white-space:nowrap;margin:14px 0}
+#welcome span,#name span{display:inline-block;opacity:0;transform:translateY(-80px) rotate(-12deg);animation:drop .55s forwards;text-shadow:3px 3px 12px rgba(0,0,0,.8)}
+@keyframes drop{60%{opacity:1;transform:translateY(10px) rotate(3deg)}to{opacity:1;transform:none}}
+.hero p{margin:14px;font-size:18px;text-shadow:1px 1px 6px #000}
+button{background:#ff5722;color:#fff;border:0;padding:12px 20px;border-radius:30px;font-weight:bold;margin:4px;cursor:pointer;font-size:15px}
+.menu{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;padding:14px}
+.menu a{text-decoration:none;color:#fff;text-align:center;padding:20px 5px;border-radius:18px;font-weight:bold}
+.menu a div{font-size:36px;margin-bottom:6px}
+.m1{background:#ff5722}.m2{background:#7c4dff}.m3{background:#009688}.m4{background:#f500a5}.m5{background:#ff9100}.m6{background:#2962ff}
+.card{background:#fff;margin:14px;padding:22px 16px;border-radius:20px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.1)}
+.card h2{color:#6a00f4;margin-bottom:14px}
+.btn{display:block;color:#fff;text-decoration:none;padding:15px;border-radius:25px;font-weight:bold;margin-bottom:10px}
+.gm{background:#6a4bc9}.cg{background:#10a37f}.yt{background:#f00}.ig{background:#e1306c}.gg{background:#4285f4}.mp{background:#34a853}.wa{background:#25d366}.sp{background:#1db954}
+input,textarea{width:100%;padding:13px;border:2px solid #d1c4e9;border-radius:14px;margin-bottom:10px;font-size:16px}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:12px}.gal div{background:#f3e5f5;border-radius:16px;padding:8px}
+.gal img{width:100%;height:140px;object-fit:cover;border-radius:12px}
+.gal a{display:block;background:#009688;color:#fff;text-decoration:none;padding:10px;border-radius:20px;font-weight:bold;margin-top:8px}
+.post{background:#f3e5f5;border-radius:14px;padding:14px;margin:10px 0;text-align:left}
+footer{background:#111;color:#fff;text-align:center;padding:28px;line-height:2}
+.dark{background:#161616;color:#fff}.dark .card{background:#262626;color:#fff}
+.star{font-size:38px;cursor:pointer;color:#ccc}.star.on{color:#ffb300}
+#clock{font-size:42px;font-weight:900;color:#6a00f4}
+#gameBox{position:relative;height:260px;background:#dff3ff;border-radius:16px;overflow:hidden}
+#catcher{position:absolute;bottom:5px;left:45%;font-size:48px}.dropFood{position:absolute;top:-30px;font-size:32px}
+#drawCanvas{width:100%;height:220px;background:#fff;border:3px dashed #ff9800;border-radius:14px;touch-action:none}
+label{display:block;text-align:left;margin:8px}
+.piano{display:flex;gap:4px}.piano button{flex:1;height:130px;background:#fff;color:#000;border:2px solid #333;border-radius:0 0 10px 10px}
+.ttt{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;max-width:300px;margin:auto}
+.ttt button{height:85px;font-size:38px;background:#ede7f6;color:#6a00f4;border-radius:14px}
+.emoji{font-size:34px;background:none;padding:6px}
+#gate{position:fixed;inset:0;background:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.6)),url(https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1200) center/cover;color:#fff;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center}
+#gateWelcome{font-size:32px;font-weight:900}#gateName{font-size:44px;font-weight:900;margin:10px 0}
+#gateWelcome span,#gateName span{display:inline-block;opacity:0;transform:translateY(-70px);animation:drop .55s forwards;text-shadow:3px 3px 12px #000}
+#gate p{margin:15px;font-size:18px}
+#googleBtn{background:#fff;color:#000;padding:16px 28px;font-size:18px}
+#userPhoto{width:85px;border-radius:50%;display:none;margin:10px auto}
+</style></head><body>
+
+<div id="gate">
+<div id="gateWelcome"></div><div id="gateName"></div>
+<p>আগে Google দিয়ে লগইন করো</p>
+<button id="googleBtn">Google দিয়ে লগইন</button>
+</div>
+
+<section class="hero">
+<div id="welcome"></div>
+<h1 id="name"></h1>
+<img id="userPhoto"><p id="userText"></p>
+<p>❤️ Created by Shibamkuilya ❤️</p><p id="greet"></p>
+<button onclick="document.body.classList.toggle('dark')">🌙 Dark Mode</button>
+<button id="shareBtn">📤 শেয়ার করো</button>
+<button id="logoutBtn">লগআউট</button>
+</section>
+
+<section class="menu">
+<a class="m1" href="#msgSec"><div>✉️</div>মেসেজ</a>
+<a class="m2" href="#natureSec"><div>🌿</div>প্রকৃতি</a>
+<a class="m3" href="#aiSec"><div>🤖</div>AI Mode</a>
+<a class="m4" href="#gameSec"><div>🎮</div>খেলা</a>
+<a class="m5" href="#musicSec"><div>🎵</div>গান</a>
+<a class="m6" href="#toolSec"><div>🧮</div>টুলস</a>
+</section>
+
+<section class="card"><h2>🕐 এখন সময়</h2><div id="clock"></div><p id="dateText"></p></section>
+<section class="card" id="msgSec"><h2>✉️ Shibamkuilya-কে মেসেজ করো</h2>
+<textarea id="msgText" placeholder="মেসেজ লেখো..."></textarea>
+<button id="sendBtn">Send করো</button><div id="msgList"></div></section>
+<section class="card" id="natureSec"><h2>🌿 প্রকৃতির ছবি ডাউনলোড করো</h2><div class="gal" id="gallery"></div></section>
+<section class="card" id="aiSec"><h2>🤖 AI Mode</h2>
+<a class="btn gm" href="https://gemini.google.com" target="_blank">✨ Google Gemini</a>
+<a class="btn cg" href="https://chatgpt.com" target="_blank">💬 ChatGPT</a>
+<a class="btn gg" href="https://www.google.com" target="_blank">🔍 Google Search</a></section>
+<section class="card"><h2>🌍 দরকারি ওয়েবসাইট</h2>
+<a class="btn mp" href="https://maps.google.com" target="_blank">🗺️ Google Maps</a>
+<a class="btn gg" href="https://translate.google.com" target="_blank">🌐 Google Translate</a>
+<a class="btn wa" href="https://web.whatsapp.com" target="_blank">💬 WhatsApp</a>
+<a class="btn gg" href="https://www.google.com/search?q=weather" target="_blank">🌦️ আজকের আবহাওয়া</a></section>
+<section class="card" id="musicSec"><h2>🎵 গান শোনো</h2>
+<a class="btn sp" href="https://open.spotify.com" target="_blank">🎧 Spotify</a>
+<a class="btn yt" href="https://music.youtube.com" target="_blank">🎶 YouTube Music</a></section>
+<section class="card"><h2>🎹 পিয়ানো বাজাও</h2><div class="piano" id="piano"></div></section>
+<section class="card"><h2>🗣️ লেখা পড়ে শোনাও</h2><input id="speakBox" placeholder="কী শুনতে চাও লেখো"><button id="speakBtn">🔊 শোনাও</button></section>
+<section class="card"><h2>😀 ইমোজি কপি করো</h2><div id="emojiRow"></div><p id="emojiText"></p></section>
+<section class="card"><h2>💡 আজকের কথা</h2><p id="quote"></p><button id="quoteBtn">আরেকটা</button></section>
+<section class="card" id="toolSec"><h2>🧮 ক্যালকুলেটর</h2>
+<input id="num1" type="number" placeholder="প্রথম সংখ্যা"><input id="num2" type="number" placeholder="দ্বিতীয় সংখ্যা">
+<button class="calc" data-op="+">যোগ +</button><button class="calc" data-op="-">বিয়োগ -</button>
+<button class="calc" data-op="*">গুণ ×</button><button class="calc" data-op="/">ভাগ ÷</button><p id="calcText"></p></section>
+<section class="card"><h2>💱 ডলার থেকে টাকা</h2><input id="dollarBox" type="number" placeholder="কত ডলার?"><button id="dollarBtn">হিসাব করো</button><p id="dollarText"></p></section>
+<section class="card"><h2>🎂 বয়স আর জন্মদিন</h2><input id="birthDate" type="date"><button id="ageBtn">হিসাব করো</button><p id="ageText"></p></section>
+<section class="card"><h2>⏲️ টাইমার</h2><input id="minsBox" type="number" placeholder="কত মিনিট?"><h2 id="timerText">00:00</h2>
+<button id="timerStart">▶️ চালু</button><button id="timerStop">⏹️ বন্ধ</button></section>
+<section class="card"><h2>📝 নোট লিখে রাখো</h2><textarea id="noteBox" placeholder="এখানে লেখো..."></textarea><button id="noteBtn">সেভ করো</button></section>
+<section class="card"><h2>✅ কাজের লিস্ট</h2><input id="taskBox" placeholder="কী কাজ করবে?"><button id="taskBtn">যোগ করো</button><div id="taskList"></div></section>
+<section class="card" id="gameSec"><h2>🎮 তারা ধরো খেলা</h2><p>নম্বর: <b id="gameScore">0</b></p>
+<div id="gameBox"><div id="catcher">🧺</div></div><button id="gameBtn">▶️ খেলা শুরু</button></section>
+<section class="card"><h2>❌⭕ টিক-ট্যাক-টো</h2><div class="ttt" id="ttt"></div><p id="tttText"></p><button id="tttReset">আবার খেলো</button></section>
+<section class="card"><h2>✍️ আঙুল দিয়ে আঁকো</h2><canvas id="drawCanvas" width="600" height="360"></canvas><button id="clearDraw">🧹 মুছে দাও</button></section>
+<section class="card"><h2>🧠 মজার কুইজ</h2><p id="quizText"></p><div id="quizOpts"></div><p id="quizScore"></p></section>
+<section class="card"><h2>🎲 ভাগ্য পরীক্ষা</h2><p id="luckText">বোতাম টিপলেই আজকের ভাগ্য জানবে</p><button id="luckBtn">🎲 দেখো</button></section>
+<section class="card"><h2>🎨 রঙ বদলাও</h2><input type="color" id="colorBox" value="#eef6ff" style="height:60px"><button id="colorBtn">রঙ লাগাও</button></section>
+<section class="card"><h2>⭐ ওয়েবসাইটটা কেমন লাগলো?</h2><div id="starRow"></div><p id="rateText"></p>
+<button id="likeBtn">❤️ লাইক <span id="likeCount">0</span></button></section>
+<section class="card"><h2>📱 আমাকে ফলো করো</h2>
+<a class="btn ig" href="https://www.instagram.com/shibam_kuilya" target="_blank">📸 Instagram</a>
+<a class="btn yt" href="https://youtube.com/@shibam_cooking_official" target="_blank">▶️ YouTube</a></section>
+<footer><p>Welcome to</p><h3>Shibamkuilya</h3><p>Made with ❤️</p></footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const colors=["#ffd600","#00e676","#00e5ff","#ff80ab","#b388ff","#76ff03","#ff9100","#40c4ff","#f500a5","#ffff00","#69f0ae","#ff5252"];
+function dropLetters(id,text,start){
+$(id).innerHTML=[...text].map((ch,i)=>
+`<span style="color:${colors[i%colors.length]};animation-delay:${start+i*0.16}s">${ch===" "?"&nbsp;":ch}</span>`).join("");}
+dropLetters("gateWelcome","Welcome to",0.2);
+dropLetters("gateName","Shibamkuilya",2.0);
+dropLetters("welcome","Welcome to",0.2);
+dropLetters("name","Shibamkuilya",2.0);
+const h=new Date().getHours();
+$("greet").textContent=h>=5&&h<12?"🌅 Good Morning!":h>=12&&h<17?"☀️ Good Afternoon!":h>=17&&h<21?"🌇 Good Evening!":"🌙 Good Night!";
+$("shareBtn").onclick=()=>{if(navigator.share)navigator.share({title:"Welcome to Shibamkuilya",url:location.href});else alert("লিঙ্কটা কপি করে পাঠাও: "+location.href);};
+function clock(){const d=new Date();$("clock").textContent=d.toLocaleTimeString();$("dateText").textContent=d.toLocaleDateString("bn-IN",{weekday:"long",day:"numeric",month:"long",year:"numeric"});}
+clock();setInterval(clock,1000);
+let userName="";
+$("sendBtn").onclick=()=>{if(!$("msgText").value.trim()){alert("আগে মেসেজ লেখো");return;}
+$("msgList").innerHTML+=`<div class="post"><b>${userName||"বন্ধু"}</b><p>${$("msgText").value}</p></div>`;
+$("msgText").value="";alert("মেসেজ পাঠানো হয়েছে ✉️");};
+const imgs=["1506905925346-21bda4d32df4","1441974231531-c6227db76b6e","1470071459604-3b5ec3a7fe05","1501854140801-50d01698950b","1518495973542-4542c06a5843","1472214103451-9374bd1c798e","1447752875215-b2761acb3c5d","1433086966358-54859d0ed716","1501594907352-04cda38ebc29","1476514525535-07fb3b4ae5f1","1507525428034-b723cf961d3e","1519681393784-d120267933ba"];
+$("gallery").innerHTML=imgs.map(x=>`<div><img loading="lazy" src="https://images.unsplash.com/photo-${x}?w=500"><a href="https://images.unsplash.com/photo-${x}?w=1600" target="_blank">⬇️ ডাউনলোড</a></div>`).join("");
+const notes=[261.6,293.7,329.6,349.2,392,440,493.9];
+$("piano").innerHTML=notes.map((n,i)=>`<button data-n="${n}">${["সা","রে","গা","মা","পা","ধা","নি"][i]}</button>`).join("");
+document.querySelectorAll("#piano button").forEach(b=>b.onclick=()=>{const ctx=new (window.AudioContext||window.webkitAudioContext)();
+const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=+b.dataset.n;o.connect(g);g.connect(ctx.destination);
+g.gain.setValueAtTime(.4,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+1);o.start();o.stop(ctx.currentTime+1);});
+$("speakBtn").onclick=()=>{const t=$("speakBox").value.trim();if(!t){alert("কিছু লেখো");return;}speechSynthesis.speak(new SpeechSynthesisUtterance(t));};
+const emojis=["😀","😂","❤️","🔥","⭐","🎉","👍","🙏","😍","🥰","😎","🤩"];
+$("emojiRow").innerHTML=emojis.map(e=>`<button class="emoji">${e}</button>`).join("");
+document.querySelectorAll(".emoji").forEach(b=>b.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(b.textContent);$("emojiText").textContent=b.textContent+" কপি হয়েছে";});
+const quotes=["চেষ্টা করলেই সফল হবে 💪","হাসিখুশি থাকো 😊","আজকের দিনটা তোমার 🌟","ভালো কাজ করো, ভালো হবে ❤️","স্বপ্ন দেখো বড় করে 🚀"];
+function newQuote(){$("quote").textContent=quotes[Math.floor(Math.random()*quotes.length)];}
+newQuote();$("quoteBtn").onclick=newQuote;
+document.querySelectorAll(".calc").forEach(b=>b.onclick=()=>{const a=+$("num1").value,c=+$("num2").value;
+let r=b.dataset.op==="+"?a+c:b.dataset.op==="-"?a-c:b.dataset.op==="*"?a*c:(c?a/c:"ভাগ হবে না");$("calcText").textContent="উত্তর: "+r;});
+$("dollarBtn").onclick=()=>{$("dollarText").textContent="প্রায় ₹"+Math.round((+$("dollarBox").value||0)*88)+" টাকা";};
+$("ageBtn").onclick=()=>{if(!$("birthDate").value){alert("জন্মদিন বেছে নাও");return;}
+const b=new Date($("birthDate").value),now=new Date();let age=now.getFullYear()-b.getFullYear();
+let next=new Date(now.getFullYear(),b.getMonth(),b.getDate());if(next<now)next=new Date(now.getFullYear()+1,b.getMonth(),b.getDate());
+$("ageText").textContent="বয়স প্রায় "+age+" বছর, পরের জন্মদিন আর "+Math.ceil((next-now)/86400000)+" দিন পরে 🎂";};
+let timerId=null;
+$("timerStart").onclick=()=>{let sec=(+$("minsBox").value||0)*60;if(!sec){alert("কত মিনিট লেখো");return;}clearInterval(timerId);
+const tick=()=>{$("timerText").textContent=String(Math.floor(sec/60)).padStart(2,"0")+":"+String(sec%60).padStart(2,"0");
+if(sec<=0){clearInterval(timerId);alert("⏰ সময় শেষ!");return;}sec--;};tick();timerId=setInterval(tick,1000);};
+$("timerStop").onclick=()=>{clearInterval(timerId);$("timerText").textContent="00:00";};
+$("noteBox").value=localStorage.getItem("note")||"";
+$("noteBtn").onclick=()=>{localStorage.setItem("note",$("noteBox").value);alert("সেভ হয়েছে 📝");};
+$("taskBtn").onclick=()=>{const v=$("taskBox").value.trim();if(!v)return;
+$("taskList").innerHTML+=`<label><input type="checkbox" style="width:auto"> ${v}</label>`;$("taskBox").value="";};
+let gameOn=false,points=0;
+function moveCatcher(x){const r=$("gameBox").getBoundingClientRect();$("catcher").style.left=Math.min(r.width-55,Math.max(0,x-r.left-25))+"px";}
+$("gameBox").addEventListener("touchmove",e=>moveCatcher(e.touches[0].clientX));
+$("gameBox").addEventListener("mousemove",e=>moveCatcher(e.clientX));
+$("gameBtn").onclick=()=>{if(gameOn)return;gameOn=true;points=0;$("gameScore").textContent=0;let n=0;
+const spawn=setInterval(()=>{if(++n>15){clearInterval(spawn);gameOn=false;alert("খেলা শেষ! নম্বর "+points);return;}
+const d=document.createElement("div");d.className="dropFood";d.textContent=["⭐","🌟","💎","🍎","🎁"][Math.floor(Math.random()*5)];
+d.style.left=Math.random()*85+"%";$("gameBox").appendChild(d);let y=0;
+const fall=setInterval(()=>{y+=7;d.style.top=y+"px";const cr=$("catcher").getBoundingClientRect(),dr=d.getBoundingClientRect();
+if(dr.bottom>cr.top&&dr.left<cr.right&&dr.right>cr.left){points++;$("gameScore").textContent=points;d.remove();clearInterval(fall);}
+else if(y>270){d.remove();clearInterval(fall);}},35);},900);};
+let board=Array(9).fill(""),turn="❌";
+function drawTTT(){$("ttt").innerHTML=board.map((v,i)=>`<button data-i="${i}">${v}</button>`).join("");
+document.querySelectorAll("#ttt button").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(board[i])return;
+board[i]=turn;turn=turn==="❌"?"⭕":"❌";drawTTT();checkTTT();});}
+function checkTTT(){const w=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+for(const a of w){if(board[a[0]]&&board[a[0]]===board[a[1]]&&board[a[1]]===board[a[2]]){$("tttText").textContent=board[a[0]]+" জিতেছে 🎉";return;}}
+if(board.every(x=>x))$("tttText").textContent="ড্র হয়েছে 🤝";}
+drawTTT();$("tttReset").onclick=()=>{board=Array(9).fill("");turn="❌";$("tttText").textContent="";drawTTT();};
+const canvas=$("drawCanvas"),ctx=canvas.getContext("2d");ctx.lineWidth=5;ctx.lineCap="round";ctx.strokeStyle="#6a00f4";let drawing=false;
+function drawPos(e){const r=canvas.getBoundingClientRect();const t=e.touches?e.touches[0]:e;
+return[(t.clientX-r.left)*canvas.width/r.width,(t.clientY-r.top)*canvas.height/r.height];}
+canvas.addEventListener("touchstart",e=>{drawing=true;ctx.beginPath();ctx.moveTo(...drawPos(e));});
+canvas.addEventListener("touchmove",e=>{if(drawing){ctx.lineTo(...drawPos(e));ctx.stroke();}});
+canvas.addEventListener("touchend",()=>drawing=false);
+canvas.addEventListener("mousedown",e=>{drawing=true;ctx.beginPath();ctx.moveTo(...drawPos(e));});
+canvas.addEventListener("mousemove",e=>{if(drawing){ctx.lineTo(...drawPos(e));ctx.stroke();}});
+addEventListener("mouseup",()=>drawing=false);
+$("clearDraw").onclick=()=>ctx.clearRect(0,0,canvas.width,canvas.height);
+const quizData=[["ভারতের রাজধানী কোনটা?",["কলকাতা","নতুন দিল্লি","মুম্বাই"],1],["সূর্য কোন দিকে ওঠে?",["পশ্চিম","উত্তর","পূর্ব"],2],["২ + ৩ কত?",["৪","৫","৬"],1]];
+let qi=0,qp=0;
+function showQuiz(){if(qi>=quizData.length){$("quizText").textContent="কুইজ শেষ! 🎉";$("quizOpts").innerHTML="";
+$("quizScore").textContent="তোমার নম্বর: "+qp+" / "+quizData.length;return;}
+$("quizText").textContent=quizData[qi][0];
+$("quizOpts").innerHTML=quizData[qi][1].map((o,i)=>`<button class="quizBtn" data-i="${i}">${o}</button>`).join("");
+document.querySelectorAll(".quizBtn").forEach(b=>b.onclick=()=>{if(+b.dataset.i===quizData[qi][2]){qp++;alert("ঠিক! 🎉");}else alert("ভুল 😢");qi++;showQuiz();});}
+showQuiz();
+const lucks=["আজ খুব ভালো দিন যাবে 🌟","আজ একটা ভালো খবর পাবে 🎁","আজ বন্ধুর সঙ্গে মজা হবে 😊","আজ নতুন কিছু শিখবে 📚","আজ ভাগ্য তোমার সঙ্গে আছে 🍀"];
+$("luckBtn").onclick=()=>{$("luckText").textContent=lucks[Math.floor(Math.random()*lucks.length)];};
+$("colorBtn").onclick=()=>{document.body.style.background=$("colorBox").value;};
+$("starRow").innerHTML=[1,2,3,4,5].map(i=>`<span class="star" data-i="${i}">★</span>`).join("");
+document.querySelectorAll(".star").forEach(s=>s.onclick=()=>{const i=+s.dataset.i;
+document.querySelectorAll(".star").forEach((el,j)=>el.classList.toggle("on",j<i));
+$("rateText").textContent="তুমি দিলে "+i+" স্টার ⭐ ধন্যবাদ!";});
+let likes=+(localStorage.getItem("likes2")||0);$("likeCount").textContent=likes;
+$("likeBtn").onclick=()=>{likes++;localStorage.setItem("likes2",likes);$("likeCount").textContent=likes;};
+</script>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+const app=initializeApp({
+apiKey:"AIzaSyDDl8ToKk8GaSYvcxuMN0Ckw3XJemJHq7I",
+authDomain:"shibamkuilya-2dff5.firebaseapp.com",
+projectId:"shibamkuilya-2dff5",
+storageBucket:"shibamkuilya-2dff5.firebasestorage.app",
+messagingSenderId:"449144508355",
+appId:"1:449144508355:web:3e2f694087d7b9956af776"});
+const auth=getAuth(app);
+document.getElementById("googleBtn").onclick=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>alert(e.message));
+document.getElementById("logoutBtn").onclick=()=>signOut(auth);
+onAuthStateChanged(auth,user=>{
+document.getElementById("gate").style.display=user?"none":"flex";
+if(user){userName=user.displayName;
+document.getElementById("userText").textContent="স্বাগতম, "+user.displayName+" ❤️";
+const p=document.getElementById("userPhoto");p.src=user.photoURL;p.style.displ
