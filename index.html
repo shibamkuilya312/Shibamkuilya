@@ -197,6 +197,10 @@ $("rateText").textContent="তুমি দিলে "+i+" স্টার ⭐ �
 let likes=+(localStorage.getItem("likes2")||0);$("likeCount").textContent=likes;
 $("likeBtn").onclick=()=>{likes++;localStorage.setItem("likes2",likes);$("likeCount").textContent=likes;};
 </script>
+<style>
+#gateWelcome{font-size:clamp(24px,8vw,32px);white-space:nowrap}
+#gateName{font-size:clamp(30px,10vw,44px);white-space:nowrap}
+</style>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
@@ -209,9 +213,19 @@ messagingSenderId:"449144508355",
 appId:"1:449144508355:web:3e2f694087d7b9956af776"});
 const auth=getAuth(app);
 const msg=document.getElementById("loginMsg");
-getRedirectResult(auth).catch(e=>{msg.textContent=e.code+" "+e.message;});
+getRedirectResult(auth).catch(e=>{msg.textContent=e.code;});
 document.getElementById("googleBtn").onclick=async()=>{
 msg.textContent="Google খুলছে...";
 try{await signInWithPopup(auth,new GoogleAuthProvider());}
 catch(e){msg.textContent=e.code;
-if(e.code==="auth/popup-blocked"||e.code==="auth/cancel
+if(e.code.includes("popup")){await signInWithRedirect(auth,new GoogleAuthProvider());}}
+};
+document.getElementById("logoutBtn").onclick=()=>signOut(auth);
+onAuthStateChanged(auth,user=>{
+document.getElementById("gate").style.display=user?"none":"flex";
+if(user){window.userName=user.displayName;
+document.getElementById("userText").textContent="স্বাগতম, "+user.displayName+" ❤️";
+const p=document.getElementById("userPhoto");p.src=user.photoURL;p.style.display="block";}
+});
+</script>
+</body></html>
